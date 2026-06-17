@@ -1,0 +1,22 @@
+
+@import "tailwindcss";
+
+/* Use Outfit across the admin panel */
+body {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* helper class to force Outfit when needed */
+.font-outfit { font-family: 'Outfit', sans-serif; }
+
+select, input, textarea{
+  border:1px solid #c2c2c2;
+  outline-color: #C586A5;
+  border-radius: 4px;
+}
+
+
+.active{
+  background-color: #ffebf5;
+  border-color:#c586A5;
+}
