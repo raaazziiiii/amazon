@@ -63,7 +63,7 @@ export const products = [
     {
         _id: "aaaaa",
         name: "women round neck cotton top",
-        description: "a lightweight, usually knitted, pullover shirt, close fitting",
+        description: "Lightweight cotton top with a flattering round neck, versatile enough for both casual and smart-casual outfits.",
         price: 100,
         image: [p_img1],
         category: "women",
@@ -75,7 +75,7 @@ export const products = [
     {
         _id: "aaaab",
         name: "men round neck pure cotton t-shirt",
-        description: "a lightweight, usually knitted, pullover shirt, close fitting ",
+        description: "Soft, breathable cotton tee with a timeless round neck design. Perfect for layering or wearing solo for a relaxed vibe.",
         price: 200,
         image: [p_img2],
         category: "men",
@@ -87,7 +87,7 @@ export const products = [
     {
         _id: "aaaac",
         name: "Unisex",
-        description: "a lightweight, usually knitted, pullover shirt, close fitting",
+        description: "A versatile unisex piece crafted for all-day comfort, suitable for both men and women with a modern fit.",
         price: 150,
         image: [p_img3],
         category: "women",
@@ -99,7 +99,7 @@ export const products = [
     {
         _id: "aaaad",
         name: "SportsWear",
-        description: "High-quality for comfort",
+        description: "High-performance sportswear designed for durability and flexibility, keeping you comfortable during workouts or active days.",
         price: 300,
         image: [p_img4],
         category: "women",
@@ -111,7 +111,7 @@ export const products = [
     {
         _id: "aaaae",
         name: "Premium Jackets",
-        description: "luxury and stylish",
+        description: "Luxurious jacket with a sleek finish, offering warmth and sophistication. A statement piece for cooler seasons.",
         price: 400,
         image: [p_img5],
         category: "men",
@@ -123,7 +123,7 @@ export const products = [
     {
         _id: "aaaaf",
         name: "Marvel Shirt",
-        description: "baggy and customizable for your satisfaction",
+        description: "Fun and stylish shirt inspired by Marvel, combining pop culture flair with casual comfort. Great for fans and everyday wear.",
         price: 50,
         image: [p_img6],
         category: "men",
@@ -136,7 +136,7 @@ export const products = [
     {
         _id: "aaaag",
         name: "formal pant",
-        description: "premium quality formal pant",
+        description: "Tailored formal trousers with a sleek silhouette, perfect for office wear or special occasions. Crafted for comfort and sophistication.",
         price: 165,
         image: [p_img7],
         category: "men",
@@ -148,7 +148,7 @@ export const products = [
     {
         _id: "aaaah",
         name: "formal shirt",
-        description: "premium quality formal shirt",
+        description: "Classic formal shirt with a refined fit, made from premium fabric for all-day comfort and elegance.",
         price: 150,
         image: [p_img8],
         category: "men",
@@ -160,7 +160,7 @@ export const products = [
     {
         _id: "aaaai",
         name: "baggy jeans",
-        description: "dark denim baggy jeans",
+        description: "Durable denim jeans with a clean finish, designed for versatility and effortless style. A wardrobe essential for both casual and smart looks.",
         price: 70,
         image: [p_img9],
         category: "women",
@@ -172,7 +172,7 @@ export const products = [
     {
         _id: "aaaaj",
         name: "short kurti",
-        description: "hand crafted desi short kurti",
+        description: "A chic short kurti with a modern cut, blending traditional charm with everyday comfort. Ideal for casual outings or semi-formal wear.",
         price: 120,
         image: [p_img10],
         category: "women",
@@ -184,7 +184,7 @@ export const products = [
     {
         _id: "aaaak",
         name: "formal shirt for kids",
-        description: "premium quality formal shirt",
+        description: "A neatly tailored formal shirt for kids, combining comfort with a polished design for school events or family gatherings.",
         price: 140,
         image: [p_img11],
         category: "kids",
@@ -196,7 +196,7 @@ export const products = [
     {
         _id: "aaaal",
         name: "full sleeves beige collared shirt",
-        description: "suitable for winter",
+        description: "Stylish beige shirt with full sleeves and a classic collar, perfect for layering or wearing on its own for a smart look.",
         price: 190,
         image: [p_img12],
         category: "kids",
@@ -208,7 +208,7 @@ export const products = [
     {
         _id: "aaaam",
         name: "formal shirt",
-        description: "premium quality formal shirt",
+        description: "Premium formal shirt with a structured design, ideal for professional settings or upscale occasions.",
         price: 210,
         image: [p_img13],
         category: "men",
@@ -220,7 +220,7 @@ export const products = [
     {
         _id: "aaaan",
         name: "women round neck cotton top",
-        description: "brown round neck baggy shirt for women",
+        description: "Elegant cotton top with a refined finish, offering a balance of comfort and style for daily wear.",
         price: 214,
         image: [p_img14],
         category: "women",
@@ -233,7 +233,7 @@ export const products = [
     {
         _id: "aaaao",
         name: "men collared with white stripes shirt",
-        description: "stylish and comfortable",
+        description: "A crisp collared shirt featuring subtle white stripes, offering a polished look for business meetings or evening events.",
         price: 200,
         image: [p_img15],
         category: "men",

@@ -1,25 +1,34 @@
 import React, { useContext } from 'react'
 import { ShopContext } from '../context/ShopContext'
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom'
 
-const ProductItem = ({id, image, name, price}) => {
-   
-   const {currency} = useContext(ShopContext);
-   console.log('ProductItem received:', {id, image, name, price});
-  
-  
-    return (
-    <Link className='text-gray-700 cursor-pointer' to = {`/product/${id}`}>
-      <div className='overflow-hidden'>
-        <img className='hover:scale-110 transition ease-in-out w-full h-48 object-cover' src={image?.[0] || ''} alt={name || 'Product image'} />
+const ProductItem = ({ id, image, name, price, description }) => {
+  const { currency } = useContext(ShopContext)
 
+  // Normalize `image` to a single string if it's an array
+  const src = Array.isArray(image) ? image[0] : image
+
+  return (
+    <Link to={`/product/${id}`} className="flip-card">
+      <div className="flip-inner">
+        {/* FRONT */}
+        <div className="flip-front">
+          <img src={src || ''} alt={name || 'Product image'} />
+          <div>
+            <p className="front-name">{name}</p>
+            <p className="front-price">{currency}{price}</p>
+          </div>
+        </div>
+
+        {/* BACK */}
+        <div className="flip-back">
+          <img src={src || ''} alt={name || 'Product image'} />
+          <p className="back-price">{currency}{price}</p>
+          <p className="back-desc">{description || 'No description available'}</p>
+        </div>
       </div>
-         
-     <p className='pt-3 pb-1 text-sm'>{name}</p>
-     <p className='text-sm font-medium'>{currency}{price}</p>
-
     </Link>
   )
 }
-  
+
 export default ProductItem

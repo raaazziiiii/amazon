@@ -1,3 +1,8 @@
 {
+    "workbench.externalBrowser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "terminal.integrated.redirectLinksToBrowser": true,
+    "terminal.external.windowsExec": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+}
+{
     "postman.settings.dotenv-detection-notification-visibility": false
 }
