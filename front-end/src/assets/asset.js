@@ -23,13 +23,13 @@ import cart_icon from './shopping_cart_icon_177373.png';
 import menu_icon from './1490793867-user-interface03_82331.png';
 import dropdown_icon from './go-back-2-32.png';
 import hero_img from './WhatsApp Image 2026-02-11 at 3.17.15 AM.jpeg';
-import quality_icon from './premium_quality_icon_150111.png';
-import exchange_icon from './vecteezy_exchange-icon-design_6788936.jpg';
-import support_icon from './toppng.com-support-icon-icon-573x573.png';
+import quality_icon from './BCO.56d8a671-976f-4fe1-9686-ff0c4b38f52a.png';
+import exchange_icon from './BCO.6f278b79-195a-4101-8264-b695d2eb7a93.png';
+import support_icon from './BCO.71c885c9-60bf-47c4-9b64-799f53a07fb6.png';
 import cross_icon from './—Pngtree—gray cross icon free illustration_4757728.png';
 import star_icon from './star-icon.webp';
 import star_dull_icon from './star-half-yellow-icon.webp';
-import bin_icon from './13107491.png';
+import bin_icon from './BCO.aa017208-e7e8-4640-9010-45b63b39abbe.png';
 import stripe_logo from './[CITYPNG.COM]HD Stripe Official Logo PNG - 2000x2000.png';
 import contact_img from './customer-support-center-contact-us-businessman-using-computer-laptop-with-contact-icons-virtual-screen-customer-support-hotline-people-connection_568137-2336.avif';
 

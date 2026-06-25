@@ -1,8 +1,14 @@
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'tailwindcss'
 
 export default defineConfig({
-  plugins: [
-    tailwindcss(),
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        butter: '#FFEFB3',
+        deepgreen: '#013E37',
+      },
+    },
+  },
+  plugins: [],
 })

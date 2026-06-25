@@ -56,7 +56,7 @@ const Order = () => {
           orderData.map((item, index) => (
             <div
               key={item._id ? `${item._id}-${index}` : index}
-              className="py-6 border-t border-b text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+              className="py-6 border-t border-b border-butter/20 text-butter flex flex-col md:flex-row md:items-center md:justify-between gap-6"
             >
               {/* Left side: product info */}
               <div className="flex items-start gap-6 text-sm">
@@ -67,7 +67,7 @@ const Order = () => {
                 />
                 <div>
                   <p className="sm:text-base font-medium">{item.name || 'Product'}</p>
-                  <div className="flex items-center gap-3 mt-2 text-base text-gray-700">
+                  <div className="flex items-center gap-3 mt-2 text-base text-butter">
                     <p className="text-lg">
                       {currency}
                       {item.price ?? '0.00'}
@@ -95,14 +95,14 @@ const Order = () => {
                     {item.status || 'Order Placed'}
                   </p>
                 </div>
-                <button onClick={loadOrderData} className="border px-4 py-2 text-sm font-medium rounded-sm">
+                <button onClick={loadOrderData} className="border border-butter/40 text-butter px-4 py-2 text-sm font-medium rounded-sm hover:bg-butter/10">
                   Track Order
                 </button>
-              </div>  
+              </div>
             </div>
           ))
         ) : (
-          <p className="text-sm text-gray-500 py-8">You have no orders yet.</p>
+          <p className="text-sm text-butter/60 py-8">You have no orders yet.</p>
         )}
       </div>
     </div>

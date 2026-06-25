@@ -70,19 +70,19 @@ const Collection = () => {
         </p>
 
         {/* category filter*/}
-        <div className={`border border-gray-300 pl-5 py-3 mt-6 ${showFilter ? '' : 'hidden'} sm:block`}>
-          <p className='mb-3 text-sm font-medium'>CATEGORY</p>
-          <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
+        <div className={`filter-box pl-5 py-3 mt-6 ${showFilter ? '' : 'hidden'} sm:block`}>
+          <p className='filter-title mb-3 text-sm font-medium text-deepgreen'>CATEGORY</p>
+          <div className='filter-row flex flex-col gap-2 text-sm font-light text-deepgreen'>
             <p className='flex gap-2'>
-              <input className='w-3' type="checkbox" value={'men'} onChange={toggleCategory} /> Men
+              <input className='w-3' type="checkbox" value={'Men'} onChange={toggleCategory} /> Men
             </p>
 
             <p className='flex gap-2'>
-              <input className='w-3' type="checkbox" value={'women'} onChange={toggleCategory} /> Women
+              <input className='w-3' type="checkbox" value={'Women'} onChange={toggleCategory} /> Women
             </p>
 
             <p className='flex gap-2'>
-              <input className='w-3' type="checkbox" value={'kids'} onChange={toggleCategory} /> Kids
+              <input className='w-3' type="checkbox" value={'Kids'} onChange={toggleCategory} /> Kids
             </p>
           </div>
 
@@ -90,19 +90,19 @@ const Collection = () => {
         </div>
 
         {/*sub CATEGORY */}
-        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? '' : 'hidden'} sm:block`}>
-          <p className='mb-3 text-sm font-medium'>TYPE</p>
-          <div className='flex flex-col gap-2 text-sm font-light text-gray-700'>
+        <div className={`filter-box pl-5 py-3 my-5 ${showFilter ? '' : 'hidden'} sm:block`}>
+          <p className='filter-title mb-3 text-sm font-medium text-deepgreen'>TYPE</p>
+          <div className='filter-row flex flex-col gap-2 text-sm font-light text-deepgreen'>
             <p className='flex gap-2'>
-              <input className='w-3' type="checkbox" value={'topwear'} onClick={toggleSubCategory} /> Topwear
+              <input className='w-3' type="checkbox" value={'Topwear'} onClick={toggleSubCategory} /> Topwear
             </p>
 
             <p className='flex gap-2'>
-              <input className='w-3' type="checkbox" value={'bottomwear'} onClick={toggleSubCategory} /> Bottomwear
+              <input className='w-3' type="checkbox" value={'Bottomwear'} onClick={toggleSubCategory} /> Bottomwear
             </p>
 
             <p className='flex gap-2'>
-              <input className='w-3' type="checkbox" value={'winterwear'} onClick={toggleSubCategory} /> Winterwear
+              <input className='w-3' type="checkbox" value={'Winterwear'} onClick={toggleSubCategory} /> Winterwear
             </p>
           </div>
 
@@ -118,7 +118,7 @@ const Collection = () => {
         <div className='flex items-center justify-between text-base sm:text-2xl mb-4'>
           <Title text1={'ALL'} text2={'COLLECTION'} />
           {/* product sort */}
-          <select onChange={(e) => setSortType(e.target.value)} className='border-2 border-gray-300 text-sm px-2 self-center'>
+          <select onChange={(e) => setSortType(e.target.value)} className='border-2 border-butter/30 bg-deepgreen text-butter text-sm px-2 self-center rounded'>
             <option value="relevent">Sort by: Relevant</option>
             <option value="low-high">Low to High</option>
             <option value="high-low">High to Low</option>

@@ -6,6 +6,7 @@ import OurPolicy from '../components/OurPolicy'
 import NewsLetterBox from '../components/NewsLetterBox'
 import Collection from './Collection'
 
+
 const Home = () => {
   return (
     <div>

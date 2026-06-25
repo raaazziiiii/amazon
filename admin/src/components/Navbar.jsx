@@ -1,15 +1,14 @@
 import React from 'react'
-import { assets } from '../assets/admin_assets/assets'
 
 const Navbar = ({ setToken }) => {
   return (
     <>
-      <div className='flex items-center py-1 px-[4%] justify-between border-b border-gray-400'>
-        <img className='w-[max(10%,175px)]' src={assets.logo} alt='' />
-        <p className='text-3xl font-bold tracking-widest text-gray-700'>
+      <div className='flex items-center py-1 px-[4%] justify-between border-b border-butter/20 bg-deepgreen'>
+        <p className='logo-text text-2xl sm:text-3xl text-butter'>GLACÉ</p>
+        <p className='text-3xl font-bold tracking-widest text-butter'>
           ADMIN PANEL
         </p>
-        <button onClick={() => setToken('')} className='bg-gray-600 text-white px-5 py-2 sm:px-7 sm:py-2 rounded-full text-xs sm:text-sm'>Logout</button>
+        <button onClick={() => setToken('')} className='bg-butter text-deepgreen px-5 py-2 sm:px-7 sm:py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-butter/80 transition'>Logout</button>
       </div>
     </>
   )

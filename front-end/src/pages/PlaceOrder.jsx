@@ -147,14 +147,14 @@ const PlaceOrder = () => {
         </div>
         <div className='flex gap-3'>
           <input
-            className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+            className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
             type='text'
             placeholder='First Name'
             value={deliveryInfo.firstName}
             onChange={handleChange('firstName')}
           />
           <input
-            className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+            className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
             type='text'
             placeholder='Last Name'
             value={deliveryInfo.lastName}
@@ -163,14 +163,14 @@ const PlaceOrder = () => {
 
         </div>
         <input
-          className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+          className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
           type='email'
           placeholder='Email Address'
           value={deliveryInfo.email}
           onChange={handleChange('email')}
         />
         <input
-          className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+          className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
           type='text'
           placeholder='Street'
           value={deliveryInfo.street}
@@ -179,14 +179,14 @@ const PlaceOrder = () => {
 
         <div className='flex gap-3'>
           <input
-            className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+            className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
             type='text'
             placeholder='City'
             value={deliveryInfo.city}
             onChange={handleChange('city')}
           />
           <input
-            className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+            className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
             type='text'
             placeholder='State'
             value={deliveryInfo.state}
@@ -196,14 +196,14 @@ const PlaceOrder = () => {
         </div>
         <div className='flex gap-3'>
           <input
-            className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+            className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
             type='text'
             placeholder='PinCode'
             value={deliveryInfo.pincode}
             onChange={handleChange('pincode')}
           />
           <input
-            className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+            className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
             type='text'
             placeholder='Country'
             value={deliveryInfo.country}
@@ -212,7 +212,7 @@ const PlaceOrder = () => {
 
         </div>
         <input
-          className='border border-gray-300 rounded py-1.5 px-3.5 w-full'
+          className='border border-butter/30 bg-butter/10 text-butter placeholder-butter/50 rounded py-1.5 px-3.5 w-full'
           type='text'
           placeholder='Phone'
           value={deliveryInfo.phone}
@@ -229,20 +229,20 @@ const PlaceOrder = () => {
           <Title text1={'PAYMENT'} text2={'METHOD'} />
           {/*payment method selection */}
           <div className='flex gap-3 flex-col lg:flex-row'>
-            <div onClick={() => setMethod('stripe')} className='flex items-center gap-3 border p-2 px-3 cursor-pointer h-8'>
+            <div onClick={() => setMethod('stripe')} className='flex items-center gap-3 border border-butter/30 p-2 px-3 cursor-pointer h-8'>
               <p className={`min-w-3.5 h-3.5 border rounded-full ${method === 'stripe' ? 'bg-green-400' : ''}`}></p>
               <img className='h-15 w-auto mx-4 object-contain' src={assets.stripe_logo} alt='' />
             </div>
 
 
 
-            <div onClick={() => setMethod('cod')} className='flex item-center gap-3 border p-2 px-3 cursor-pointer h-8'>
+            <div onClick={() => setMethod('cod')} className='flex item-center gap-3 border border-butter/30 p-2 px-3 cursor-pointer h-8'>
               <p className={`min-w-3.5 h-3.5 border rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></p>
-              <p className='text-gray-500 text-sm font-medium mx-4'>CASH ON DELIVERY</p>
+              <p className='text-butter text-sm font-medium mx-4'>CASH ON DELIVERY</p>
             </div>
           </div>
           <div className='w-full text-end mt-8'>
-            <button type='submit' className='bg-black text-white px-7 py-2 text-sm'>PLACE ORDER</button>
+            <button type='submit' className='bg-butter text-deepgreen px-7 py-2 text-sm font-medium rounded hover:bg-butter/80'>PLACE ORDER</button>
           </div>
         </div>
       </div>

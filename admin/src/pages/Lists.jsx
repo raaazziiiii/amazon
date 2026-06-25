@@ -9,15 +9,11 @@ const Lists = ({ token }) => {
     const [list, setList] = useState([])
 
     const fetchList = async () => {
-        console.log("fetchList called")           // add this
-        console.log("backendUrl:", backendUrl)    // add this
         try {
             const response = await axios.get(`${backendUrl}/api/product/list`)
-            console.log("response:", response.data)  // add this
             if (response.data.success) {
                 setList(response.data.products);
-            }
-            else {
+            } else {
                 toast.error(response.data.message)
             }
         } catch (error) {
@@ -35,14 +31,11 @@ const Lists = ({ token }) => {
             } else {
                 toast.error(response.data.message)
             }
-
-
         } catch (error) {
             console.error(error)
             toast.error(error.message)
         }
     }
-
 
     useEffect(() => {
         fetchList()
@@ -50,10 +43,10 @@ const Lists = ({ token }) => {
 
     return (
         <>
-            <p className='mb-2'>All Products List</p>
+            <p className='mb-2 text-butter'>All Products List</p>
             <div className='flex flex-col gap-2'>
                 {/*-----List Table Title----- */}
-                <div className='hidden md:grid grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center py-2 px-2 border bg-gray-100 text-sm'>
+                <div className='hidden md:grid grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center py-2 px-2 border border-butter/30 bg-deepgreen text-sm text-butter'>
                     <b>Image</b>
                     <b>Name</b>
                     <b>Category</b>
@@ -63,17 +56,16 @@ const Lists = ({ token }) => {
                 {/*----Product List---- */}
                 {
                     list.map((item, index) => (
-                        <div key={index} className='grid grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center py-3 px-2 border-b text-sm'>
+                        <div key={index} className='grid grid-cols-[1fr_3fr_1fr_1fr_1fr] items-center py-3 px-2 border-b border-butter/20 text-sm text-butter'>
                             <img className='w-16 h-16 object-cover rounded' src={item.image?.[0] || ''} alt={item.name || 'Product image'} />
                             <div>{item.name}</div>
                             <div>{item.category}</div>
                             <div>{currency}{item.price}</div>
-                            <div onClick={()=>removeProduct(item._id)} className='text-center cursor-pointer'>X</div>
+                            <div onClick={() => removeProduct(item._id)} className='text-center cursor-pointer hover:text-red-400'>X</div>
                         </div>
                     ))
                 }
             </div>
-
         </>
     )
 }

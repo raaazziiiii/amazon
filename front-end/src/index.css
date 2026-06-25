@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Gravitas+One&family=Prata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gravitas+One&family=Prata&family=Quantico:wght@400;700&display=swap');
 
 
 
@@ -20,6 +20,14 @@ body {
   font-style: normal;
 }
 
+/* Logo text style using Quantico */
+.logo-text {
+  font-family: 'Quantico', sans-serif;
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
 @media (max-width: 640px) {
   a.active {
     background-color: black;
@@ -34,6 +42,7 @@ body {
   height: 320px;
   perspective: 1000px;
   cursor: pointer;
+  overflow: visible;
 }
 
 .flip-inner {
@@ -51,39 +60,63 @@ body {
 .flip-front,
 .flip-back {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
   border-radius: 8px;
-  border: 1px solid #e5e5e5;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: #fff;
+}
+
+.flip-front {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 239, 179, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
 }
 
 .flip-front img {
   width: 100%;
-  height: 80%;
+  height: 100%;
   object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 1;
+}
+
+.glass-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 12px;
+  background: rgba(1, 62, 55, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 239, 179, 0.2);
 }
 
 .front-name {
   font-size: 14px;
-  padding: 6px 8px 0;
   margin: 0;
-  color: #333;
+  color: #FFEFB3;
 }
 
 .front-price {
   font-size: 14px;
-  font-weight: 600;
-  padding: 2px 8px 6px;
-  margin: 0;
+  font-weight: 700;
+  margin: 2px 0 0;
+  color: #FFEFB3;
 }
 
 .flip-back {
   transform: rotateY(180deg);
+  background: #FFEFB3;
 }
 
 .flip-back img {
@@ -97,6 +130,7 @@ body {
   font-weight: 700;
   padding: 8px 10px 2px;
   margin: 0;
+  color: #013E37;
 }
 
 .back-desc {
@@ -104,6 +138,98 @@ body {
   font-weight: 400;
   padding: 0 10px;
   margin: 0;
-  color: #666;
+  color: #013E37;
+  opacity: 0.8;
   line-height: 1.4;
+}
+
+/* Filter box hover glass effect */
+.filter-box {
+  background: #FFEFB3;
+  border: 1px solid #FFEFB3;
+  border-radius: 6px;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+}
+
+.filter-box:hover {
+  background: rgba(255, 239, 179, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 239, 179, 0.4);
+}
+
+.filter-title {
+  transition: color 0.3s ease;
+}
+
+.filter-box:hover .filter-title {
+  color: #FFEFB3 !important;
+}
+
+.filter-row {
+  transition: color 0.3s ease;
+}
+
+.filter-box:hover .filter-row {
+  color: #FFEFB3 !important;
+}
+
+/* Explore Jobs button */
+.explore-jobs-btn {
+  background: #FFEFB3;
+  color: #013E37;
+  border: 1px solid #FFEFB3;
+  font-weight: 500;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.explore-jobs-btn:hover {
+  background: rgba(255, 239, 179, 0.15);
+  color: #FFEFB3;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 239, 179, 0.4);
+}
+
+/* Nav pill */
+.nav-pill {
+  position: relative;
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+}
+
+.nav-pill:hover {
+  background: rgba(255, 239, 179, 0.12);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border-color: rgba(255, 239, 179, 0.35);
+  transform: translateY(-1px);
+}
+
+.nav-pill.active {
+  background: rgba(255, 239, 179, 0.15);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border-color: rgba(255, 239, 179, 0.3);
+}
+
+/* Scroll reveal */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@theme {
+  --color-butter: #FFEFB3;
+  --color-deepgreen: #013E37;
 }

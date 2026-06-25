@@ -7,7 +7,7 @@ import RelatedProduct from '../components/RelatedProduct';
 const Product = () => {
 
   const { productId } = useParams();
-  const { products, currency,addCart } = useContext(ShopContext);
+  const { products, currency, addCart } = useContext(ShopContext);
   const [productData, setProductData] = useState(false);
   const [image, setImage] = useState('')
   const [size, setSize] = useState('')
@@ -26,14 +26,14 @@ const Product = () => {
 
   const sortedSizes = productData?.sizes
     ? [...productData.sizes].sort((a, b) => {
-        const order = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-        const indexA = order.indexOf(a.toUpperCase());
-        const indexB = order.indexOf(b.toUpperCase());
-        if (indexA === -1 && indexB === -1) return a.localeCompare(b);
-        if (indexA === -1) return 1;
-        if (indexB === -1) return -1;
-        return indexA - indexB;
-      })
+      const order = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const indexA = order.indexOf(a.toUpperCase());
+      const indexB = order.indexOf(b.toUpperCase());
+      if (indexA === -1 && indexB === -1) return a.localeCompare(b);
+      if (indexA === -1) return 1;
+      if (indexB === -1) return -1;
+      return indexA - indexB;
+    })
     : [];
 
   return productData ? (
@@ -72,50 +72,54 @@ const Product = () => {
             <img src={assets.star_icon} className='w-3.5' alt='' />
             <img src={assets.star_dull_icon} className='w-3.5' alt='' />
 
-            <p className='ml-2 text-sm'>4.5 (120) </p>
+            <p className='ml-2 text-sm text-butter'>4.5 (120)</p>
           </div>
           <p className='mt-5 text-3xl sm:text-3xl font-medium'>{currency}{productData.price}</p>
-          <p className='mt-5 text-gray-500 md:w-4/5'>{productData.description}</p>
+          <p className='mt-5 text-butter md:w-4/5'>{productData.description}</p>
           <p className='mt-10'>Select Sizes</p>
           <div className='flex gap-2 mt-5'>
             {sortedSizes.map((item, index) => (
               <button
                 key={index}
                 onClick={() => setSize(item)}
-                className={`border py-1 px-3 bg-gray-100 rounded-md text-sm ${item === size ? 'border-blue-500' : ''}`}
+                className={`border py-1 px-3 rounded-md text-sm transition-colors ${
+                  item === size
+                    ? 'bg-deepgreen text-butter border-deepgreen'
+                    : 'bg-white text-deepgreen border-butter/30'
+                }`}
               >
                 {item}
               </button>
             ))}
           </div>
-          <button onClick={()=>addCart(productData._id,size)} className='bg-black text-white px-3 py-3 text-xs rounded-md mt-4 active:bg-gray-700'>ADD TO CART</button>
-          <hr className='mt-8 sm:w-4/5'/>
+          <button onClick={() => addCart(productData._id, size)} className='bg-butter text-deepgreen px-3 py-3 text-xs rounded-md mt-4 active:bg-butter/80'>ADD TO CART</button>
+          <hr className='mt-8 sm:w-4/5 border-butter/30' />
 
-          <div className='text-sm text-gray-500 mt-5 flex flex-col gap-1'>
-        <p>100% Original Product</p>
-        <p>Cash on delivery is available on this product</p>
-        <p>Easy return and exchange policy within 7days</p>
+          <div className='text-sm text-butter/90 mt-5 flex flex-col gap-1'>
+            <p>100% Original Product</p>
+            <p>Cash on delivery is available on this product</p>
+            <p>Easy return and exchange policy within 7days</p>
           </div>
         </div>
       </div>
 
       {/*description and review section */}
-   <div className='mt-20'>
-    <div className='flex'>
-      <b className='border px-10 py-3 text-sm'>Description</b>
-      <p className='border px-10 py-3 text-sm'>Reviews (122)</p>
-    </div>
-    <div className='flex flex-col gap-4 border px-6 py-6 text-sm text-gray-500'>
-      <p>An e-commerce website is an online platform that facilitates the buying and selling of products or services over the internet. It serves as a virtual marketplace where business and individuals can showcase their products, interact with customers, and conduct transaction without the need for a physical presence. E-commerce websites have gained emmense popularity due to their convenience, accessibility, and the global reach their offer.</p>
-      <p>E-commerce websites typically display products or services along with detailed descriptions, prices,images, and any available variation (e.g: sizes, colour ). Each product usually has its own dedicated page with relevant information. </p>
+      <div className='mt-20'>
+        <div className='flex'>
+          <b className='border border-butter/30 px-10 py-3 text-sm text-butter'>Description</b>
+          <p className='border border-butter/30 px-10 py-3 text-sm text-butter/80'>Reviews (122)</p>
+        </div>
+        <div className='flex flex-col gap-4 border border-butter/30 px-6 py-6 text-sm text-butter/90'>
+          <p>An e-commerce website is an online platform that facilitates the buying and selling of products or services over the internet. It serves as a virtual marketplace where business and individuals can showcase their products, interact with customers, and conduct transaction without the need for a physical presence. E-commerce websites have gained emmense popularity due to their convenience, accessibility, and the global reach their offer.</p>
+          <p>E-commerce websites typically display products or services along with detailed descriptions, prices,images, and any available variation (e.g: sizes, colour ). Each product usually has its own dedicated page with relevant information. </p>
 
-    </div>
+        </div>
 
-   </div>
+      </div>
 
-   {/*display related products */}
+      {/*display related products */}
 
-     <RelatedProduct category={productData.category} subCategory={productData.subCategory}/>
+      <RelatedProduct category={productData.category} subCategory={productData.subCategory} />
     </div>
   ) : <div className='opacity-0'></div>
 }

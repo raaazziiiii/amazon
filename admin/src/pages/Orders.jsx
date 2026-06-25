@@ -34,7 +34,7 @@ const Orders = ({ token }) => {
                 { headers: { token } }
             );
             if (response.data.success) {
-                await fetchAllOrders(); 
+                await fetchAllOrders();
             }
         } catch (error) {
             toast.error('Failed to update status');
@@ -47,14 +47,14 @@ const Orders = ({ token }) => {
 
     return (
         <div>
-            <h3>Order Page</h3>
+            <h3 className='text-butter text-xl mb-2'>Order Page</h3>
             <div>
                 {orders.map((order, orderIndex) => (
-                    <div key={orderIndex} className='grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-3 items-start border-2 border-gray-200 p-5 md:p-8 my-3 md:my-4 text-xs sm:text-sm text-gray-700'>
-                        
+                    <div key={orderIndex} className='grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-3 items-start border-2 border-butter/20 p-5 md:p-8 my-3 md:my-4 text-xs sm:text-sm text-butter'>
+
                         {/* Parcel Icon */}
-                        <img className='w-12' src={assets.parcel_icon} alt='' />
-                        
+                        <img className='w-12 invert' src={assets.parcel_icon} alt='' />
+
                         {/* Items + Address */}
                         <div>
                             <div>
@@ -90,7 +90,7 @@ const Orders = ({ token }) => {
                         <select
                             onChange={(e) => statusHandler(e, order._id)}
                             value={order.status}
-                            className='p-2 font-semibold'
+                            className='p-2 font-semibold bg-deepgreen border border-butter/30 text-butter rounded'
                         >
                             <option value='Order Placed'>Order Placed</option>
                             <option value='Packing'>Packing</option>

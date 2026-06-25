@@ -25,16 +25,16 @@ const App = () => {
 
 
   return (
-    <div className='bg-gray-50 min-h-screen'>
-      <ToastContainer/> 
+    <div className='bg-deepgreen min-h-screen text-butter'>
+      <ToastContainer />
       {token === ""
         ? <Login setToken={setToken} />
         : <>
           <Navbar setToken={setToken} />
-          <hr />
+          <hr className='border-butter/20' />
           <div className='flex w-full'>
             <SideBar />
-            <div className='w-[70%] mx-auto ml-[max(5vw,25px)] my-8 text-gray-600 text-base'>
+            <div className='w-[70%] mx-auto ml-[max(5vw,25px)] my-8 text-butter text-base'>
               <Routes>
                 <Route path='/add' element={<AddOn token={token} />} />
                 <Route path='/list' element={< Lists token={token} />} />
