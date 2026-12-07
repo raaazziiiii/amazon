@@ -10,15 +10,10 @@ import cartRouter from "./routes/cartRoute.js";
 import orderRouter from "./routes/orderRoute.js";
 
 
-
 // app config
 const app = express();
 const port = process.env.PORT || 4000;
 
-
-// connect databases
-connectDB();
-connectCloudinary();
 
 // middleware
 app.use(express.json());
@@ -47,4 +42,13 @@ app.get("/", (req, res) => {
   res.send("API Working");
 });
 
-app.listen(port, () => console.log("Server started on PORT : " + port));
+const startServer = async () => {
+    await connectDB();
+    await connectCloudinary();
+    app.listen(port, () => console.log("Server started on PORT : " + port));
+};
+
+startServer().catch((error) => {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+});

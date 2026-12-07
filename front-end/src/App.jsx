@@ -8,6 +8,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
+import Wishlist from './pages/Wishlist'
 import Login from './pages/Login'
 import PlaceOrder from './pages/PlaceOrder'
 import Order from './pages/Order'
@@ -15,6 +16,8 @@ import NavBar from './components/NavBar'
 import Footer from './components/Footer'
 import SearchBar from './components/SearchBar'
 import Verify from './pages/Verify';
+import ResetPassword from './pages/ResetPassword';
+import RequireAuth from './components/RequireAuth'
 
 const App = () => {
   return (
@@ -30,11 +33,13 @@ const App = () => {
           <Route path='/about' element={<About />} />
           <Route path='/contact' element={<Contact />} />
           <Route path='/product/:productId' element={<Product />} />
-          <Route path='/cart' element={<Cart />} />
+          <Route path='/cart' element={<RequireAuth><Cart /></RequireAuth>} />
+          <Route path='/wishlist' element={<Wishlist />} />
           <Route path='/login' element={<Login />} />
-          <Route path='/place-order' element={<PlaceOrder />} />
-          <Route path='/order' element={<Order />} />
-          <Route path='/verify' element={<Verify />} />
+          <Route path='/reset-password/:token' element={<ResetPassword />} />
+          <Route path='/place-order' element={<RequireAuth><PlaceOrder /></RequireAuth>} />
+          <Route path='/order' element={<RequireAuth><Order /></RequireAuth>} />
+          <Route path='/verify' element={<RequireAuth><Verify /></RequireAuth>} />
         </Routes>
       </div>
 

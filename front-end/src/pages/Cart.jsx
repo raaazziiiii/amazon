@@ -4,10 +4,11 @@ import { ShopContext } from '../context/ShopContext'
 import Title from '../components/Title';
 import { assets } from '../assets/asset';
 import CartTotal from '../components/CartTotal';
+import { Link } from 'react-router-dom';
 
 const Cart = () => {
 
-  const { products, currency, cartItems, updateQuantity, Navigate } = useContext(ShopContext);
+  const { products, currency, cartItems, updateQuantity, Navigate, wishlist } = useContext(ShopContext);
   const [cartData, setCartData] = useState([]);
 
   useEffect(() => {
@@ -30,8 +31,11 @@ const Cart = () => {
   return (
     <div className='border-t pt-14'>
 
-      <div className='text-2xl mb-3'>
-        <Title text1={'YOUR'} text2={'CART'} />
+      <div className='mb-3 flex flex-wrap items-center justify-between gap-4'>
+        <div className='text-2xl'><Title text1={'YOUR'} text2={'CART'} /></div>
+        <Link to='/wishlist' className='header-action flex w-auto grid-cols-none items-center gap-2 px-4 text-sm text-butter'>
+          <span aria-hidden='true'>❤️</span> Wishlist ({wishlist.length})
+        </Link>
       </div>
 
       <div>

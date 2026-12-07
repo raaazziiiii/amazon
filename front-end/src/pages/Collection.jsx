@@ -1,16 +1,15 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/asset';
 import Title from '../components/Title';
-import ProductItem from '../components/ProductItem';
+import ProductCard from '../components/ProductCard';
 
 
 
 const Collection = () => {
 
-  const { products, search, showSearch } = useContext(ShopContext);
+  const { products, search, showSearch, addCart } = useContext(ShopContext);
   const [showFilter, setShowFilter] = useState(false);
-  const [filterProducts, setFilterProducts] = useState([]);
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
   const [sortType, setSortType] = useState('relevent');
@@ -33,33 +32,18 @@ const Collection = () => {
     }
   }
 
-  const applyFilter = () => {
-    let productsCopy = products.slice();
+  const filterProducts = products.filter((item) => {
+    const matchesSearch = !showSearch || !search || item.name.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = category.length === 0 || category.includes(item.category);
+    const matchesSubCategory = subCategory.length === 0 || subCategory.includes(item.subCategory);
+    return matchesSearch && matchesCategory && matchesSubCategory;
+  });
 
-    if (showSearch && search) {
-      productsCopy = productsCopy.filter(item => item.name.toLowerCase().includes(search.toLowerCase()))
-    }
-
-    if (category.length > 0) {
-      productsCopy = productsCopy.filter(item => category.includes(item.category));
-    }
-
-    if (subCategory.length > 0) {
-      productsCopy = productsCopy.filter(item => subCategory.includes(item.subCategory));
-    }
-
-    if (sortType === 'low-high') {
-      productsCopy.sort((a, b) => a.price - b.price);
-    } else if (sortType === 'high-low') {
-      productsCopy.sort((a, b) => b.price - a.price);
-    }
-
-    setFilterProducts(productsCopy)
+  if (sortType === 'low-high') {
+    filterProducts.sort((a, b) => a.price - b.price);
+  } else if (sortType === 'high-low') {
+    filterProducts.sort((a, b) => b.price - a.price);
   }
-
-  useEffect(() => {
-    applyFilter();
-  }, [products, category, subCategory, search, showSearch, sortType])
 
   return (
     <div className='flex flex-col sm:flex-row gap-1 sm:gap-10 pt-10 border-t'>
@@ -128,10 +112,10 @@ const Collection = () => {
 
         {/*map product */}
 
-        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6'>
+        <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6'>
           {
             filterProducts.map((item, index) => (
-              <ProductItem key={index} name={item.name} id={item._id} price={item.price} image={item.image} description={item.description} />
+              <ProductCard key={index} product={item} onAddToCart={(product, size) => addCart(product._id, size)} />
             ))
           }
         </div>

@@ -4,7 +4,7 @@ import userModel from "../models/userModel.js";
 import Stripe from "stripe";
 
 //global variables
-const currency = 'eur'
+const currency = 'inr'
 const deliveryCharges = 10
 //gat away initialize
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);

@@ -1,29 +1,18 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext } from 'react'
 import { ShopContext } from '../context/ShopContext';
 import Title from './Title';
-import ProductItem from './ProductItem';
+import ProductCard from './ProductCard';
 
 const LatestCollection = () => {
 
-  const { products } = useContext(ShopContext);
-  const [latestProducts, setLatestProducts] = useState([]);
-
-  console.log('LatestCollection - products from context:', products);
-  console.log('LatestCollection - latestProducts state:', latestProducts);
-
-  useEffect(() => {
-    if (products && products.length > 0) {
-      console.log('Products available, setting to state');
-      setLatestProducts(products.slice(0, 10));
-    }
-  }, [products])
+  const { products, addCart } = useContext(ShopContext);
+  const latestProducts = products.slice(0, 10);
   return (
     <div className='my-10'>
       <div className='text-center py-8 text-3xl'>
         <Title text1={'LATEST'} text2={'COLLECTIONS'} />
         <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-butter/70'>
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. At inventore debitis eveniet pariatur
-
+          Discover cozy winter styles for men, women, and kids.
         </p>
 
       </div>
@@ -34,13 +23,10 @@ const LatestCollection = () => {
         {
 
           latestProducts.map((item, index) => (
-            <ProductItem
+            <ProductCard
               key={index}
-              id={item._id}
-              image={Array.isArray(item.image) ? item.image[0] : item.image}
-              name={item.name}
-              description={item.description}
-              price={item.price}
+              product={item}
+              onAddToCart={(product, size) => addCart(product._id, size)}
             />
           ))
 

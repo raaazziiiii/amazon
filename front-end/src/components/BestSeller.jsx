@@ -1,20 +1,12 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext } from 'react'
 import { ShopContext } from '../context/ShopContext';
 import Title from './Title';
-import ProductItem from './ProductItem';
+import ProductCard from './ProductCard';
 
 const BestSeller = () => {
 
-    const { products } = useContext(ShopContext);
-    const [BestSeller, setBestSeller] = useState([]);
-
-
-    useEffect(() => {
-        if (products && products.length > 0) {
-            const bestProduct = products.filter((item) => (item.bestSeller));
-            setBestSeller(bestProduct.slice(0, 5));
-        }
-    }, [products])
+    const { products, addCart } = useContext(ShopContext);
+    const bestSellerProducts = products.filter((item) => item.bestSeller).slice(0, 5);
 
 
 
@@ -23,7 +15,7 @@ const BestSeller = () => {
             <div className='text-center text-3xl py-8'>
                 <Title text1={'BEST'} text2={'SELLER'} />
                 <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-butter/70'>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Customer favorites, selected for comfort, fit, and everyday wear.
                 </p>
 
 
@@ -31,14 +23,11 @@ const BestSeller = () => {
             </div>
             <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6'>
                 {
-                    BestSeller.map((item, index) => (
-                        <ProductItem
+                    bestSellerProducts.map((item, index) => (
+                        <ProductCard
                             key={index}
-                            id={item._id}
-                            name={item.name}
-                            image={Array.isArray(item.image) ? item.image[0] : item.image}
-                            description={item.description}
-                            price={item.price}
+                            product={item}
+                            onAddToCart={(product, size) => addCart(product._id, size)}
                         />
                     ))
                 }
