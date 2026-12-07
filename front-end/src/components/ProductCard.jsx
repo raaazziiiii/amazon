@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 
@@ -7,12 +7,7 @@ const DEFAULT_SIZES = ['S', 'M', 'L', 'XL'];
 const ProductCard = ({ product, onAddToCart }) => {
     const [size, setSize] = useState('');
     const [needSize, setNeedSize] = useState(false);
-    const [isHolding, setIsHolding] = useState(false);
-    const [touchControlsVisible, setTouchControlsVisible] = useState(false);
-    const [isExpanded, setIsExpanded] = useState(false);
     const [justAdded, setJustAdded] = useState(false);
-    const holdTimer = useRef(null);
-    const heldProductLink = useRef(false);
     const { wishlist, toggleWishlist, token, Navigate } = useContext(ShopContext);
     const liked = wishlist.some((saved) => saved._id === product._id);
     const image = Array.isArray(product.image) ? product.image[0] : product.image;
@@ -41,48 +36,12 @@ const ProductCard = ({ product, onAddToCart }) => {
         toggleWishlist(product);
     };
 
-    const stopHold = () => {
-        if (holdTimer.current) {
-            window.clearTimeout(holdTimer.current);
-            holdTimer.current = null;
-        }
-        setIsHolding(false);
-    };
-
-    const startHold = (event) => {
-        if (event.pointerType === 'mouse' || event.target.closest('button')) return;
-        heldProductLink.current = false;
-        setIsHolding(true);
-        holdTimer.current = window.setTimeout(() => {
-            heldProductLink.current = true;
-            setIsHolding(false);
-            setTouchControlsVisible(true);
-            holdTimer.current = null;
-        }, 2000);
-    };
-
-    const handleProductLinkClick = (event) => {
-        if (!heldProductLink.current) return;
-        event.preventDefault();
-        event.stopPropagation();
-        heldProductLink.current = false;
-    };
-
-    useEffect(() => () => {
-        if (holdTimer.current) window.clearTimeout(holdTimer.current);
-    }, []);
-
     return (
-        <article className={`product-card group min-w-0 ${isExpanded ? 'is-expanded' : ''}`}>
+        <article className='product-card group min-w-0'>
             <div
-                className={`product-card-image relative aspect-[3/4] overflow-hidden rounded-lg bg-[#0f4f4a] ${isHolding ? 'is-holding' : ''}`}
-                onPointerDown={startHold}
-                onPointerUp={stopHold}
-                onPointerCancel={stopHold}
-                onPointerLeave={stopHold}
-                onContextMenu={(event) => event.preventDefault()}
+                className='product-card-image relative aspect-[3/4] overflow-hidden rounded-lg bg-[#0f4f4a]'
             >
-                <Link to={href} onClick={(event) => { handleProductLinkClick(event); if (!event.defaultPrevented) setIsExpanded(true); }} className='block h-full' aria-label={`View ${product.name}`}>
+                <Link to={href} className='block h-full' aria-label={`View ${product.name}`}>
                     <img
                         src={image || ''}
                         alt={product.name || 'Product image'}
@@ -90,11 +49,6 @@ const ProductCard = ({ product, onAddToCart }) => {
                         className='h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100'
                     />
                 </Link>
-
-                <div className='product-hold-feedback' aria-hidden='true'>
-                    <span className='product-hold-ring'><span /></span>
-                    <span className='product-hold-label'>Keep holding</span>
-                </div>
 
                 <button
                     type='button'
@@ -108,7 +62,7 @@ const ProductCard = ({ product, onAddToCart }) => {
                     </svg>
                 </button>
 
-                <div className={`product-card-controls ${touchControlsVisible ? 'is-revealed' : ''}`}>
+                <div className='product-card-controls'>
                     <div className='grid grid-cols-5 gap-1.5' role='group' aria-label='Select size'>
                         {sizes.map((itemSize) => (
                             <button
