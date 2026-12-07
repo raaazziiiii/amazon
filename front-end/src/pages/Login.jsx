@@ -72,12 +72,12 @@ const Login = () => {
       {currentState !== 'forgot' && <input onChange={(e) => setPassword(e.target.value)} value={password} type='password' className='w-full px-3 py-2 border border-butter' placeholder='Password' autoComplete={currentState === 'signup' ? 'new-password' : 'current-password'} minLength={8} required />}
       {resetMessage && <p role='status' className='w-full text-sm text-butter/80'>{resetMessage}</p>}
       <div className='w-full flex justify-between text-sm mt-[-8px]'>
-        {currentState === 'login' && <button type='button' onClick={() => { setCurrentState('forgot'); setResetMessage(''); }} className='text-left hover:underline'>Forgot your password?</button>}
-        {currentState === 'signup' && <button type='button' onClick={() => setCurrentState('login')} className='hover:underline'>Sign in</button>}
-        {currentState === 'login' && <button type='button' onClick={() => setCurrentState('signup')} className='hover:underline'>Create account</button>}
-        {currentState === 'forgot' && <button type='button' onClick={() => { setCurrentState('login'); setResetMessage(''); }} className='hover:underline'>Back to sign in</button>}
+        {currentState === 'login' && <button type='button' onClick={() => { setCurrentState('forgot'); setResetMessage(''); }} className='auth-switch-button'>Forgot your password?</button>}
+        {currentState === 'signup' && <button type='button' onClick={() => setCurrentState('login')} className='auth-switch-button'>Sign in</button>}
+        {currentState === 'login' && <button type='button' onClick={() => setCurrentState('signup')} className='auth-switch-button'>Create account</button>}
+        {currentState === 'forgot' && <button type='button' onClick={() => { setCurrentState('login'); setResetMessage(''); }} className='auth-switch-button'>Back to sign in</button>}
       </div>
-      <button className='explore-jobs-btn font-light px-10 py-3 mt-4 rounded-full' type='submit'>{currentState === 'forgot' ? 'Email reset link' : currentState === 'login' ? 'Sign in' : 'Create account'}</button>
+      <button className='auth-submit-button explore-jobs-btn font-light px-10 py-3 mt-4 rounded-full' type='submit'>{currentState === 'forgot' ? 'Email reset link' : currentState === 'login' ? 'Sign in' : 'Create account'}</button>
     </form>
   )
 }

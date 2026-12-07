@@ -9,13 +9,8 @@ const LatestCollection = () => {
   const latestProducts = products.slice(0, 10);
   return (
     <div className='my-10'>
-      <div className='text-center py-8 text-3xl'>
-        <Title text1={'LATEST'} text2={'COLLECTIONS'} />
-        <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-butter/70'>
-          Discover cozy winter styles for men, women, and kids.
-        </p>
-
-      </div>
+      <div className='mb-5 text-center sm:hidden'><Title text1='LATEST' text2='COLLECTIONS' /></div>
+      <div className='mb-5 hidden text-center sm:block'><Title text1='LATEST' text2='COLLECTIONS' /></div>
 
       {/* rendering product */}
 

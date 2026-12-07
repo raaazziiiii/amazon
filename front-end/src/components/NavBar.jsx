@@ -22,7 +22,7 @@ const NavBar = () => {
     setRollingNav({ path, key });
     window.setTimeout(() => {
       setRollingNav((current) => current.key === key ? { ...current, path: '' } : current);
-    }, 850);
+    }, 1800);
   };
 
   return (

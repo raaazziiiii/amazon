@@ -55,10 +55,10 @@ const ProductCard = ({ product, onAddToCart }) => {
                     onClick={handleWishlist}
                     aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
                     aria-pressed={liked}
-                    className='absolute right-2 top-2 z-20 grid h-9 w-9 place-items-center rounded-full bg-[#ffefb0] text-[#003d3a] shadow-md transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffefb0]'
+                    className='product-wishlist-button absolute right-2 top-2 z-20 grid h-9 w-9 place-items-center rounded-full bg-[#ffefb0] text-[#003d3a] shadow-md transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffefb0]'
                 >
-                    <svg viewBox='0 0 24 24' className='h-4 w-4' fill={liked ? 'currentColor' : 'none'} stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
-                        <path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z' />
+                    <svg viewBox='0 0 24 24' className='product-heart-icon h-4 w-4' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+                        <path className={liked ? 'is-liked' : ''} d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z' />
                     </svg>
                 </button>
 
